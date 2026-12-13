@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.5.0 (2026-12-13)
+
+- Add reproducible synthetic link benchmarks and labeled fault metrics.
 
 - Add local SQLite snapshot history, SHA-256 payload checksums and historical comparisons for all four comparison kinds.
 
