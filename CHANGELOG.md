@@ -3,6 +3,7 @@
 ## 0.3.0 (2026-12-13)
 
 - Add offline SVG topology report with status filters and searchable endpoints.
+- Add combined local HTML dashboard with optional system and component inventory drift summaries and tests.
 
 ## 0.2.0 (2026-12-13)
 
