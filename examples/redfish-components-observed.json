@@ -1,0 +1,50 @@
+[
+  {
+    "system": "lab-node-a",
+    "type": "ComputerSystem",
+    "resource": {
+      "Id": "System",
+      "BiosVersion": "1.1"
+    }
+  },
+  {
+    "system": "lab-node-a",
+    "type": "Memory",
+    "resource": {
+      "Id": "DIMM1",
+      "CapacityMiB": 16384
+    }
+  },
+  {
+    "system": "lab-node-a",
+    "type": "Drive",
+    "resource": {
+      "Id": "Disk2",
+      "CapacityBytes": 1000000000000
+    }
+  },
+  {
+    "system": "lab-node-a",
+    "type": "Processor",
+    "resource": {
+      "Id": "CPU1",
+      "TotalCores": 16
+    }
+  },
+  {
+    "system": "lab-node-a",
+    "type": "EthernetInterface",
+    "resource": {
+      "Id": "NIC1",
+      "SpeedMbps": 10000
+    }
+  },
+  {
+    "system": "lab-node-a",
+    "type": "SoftwareInventory",
+    "resource": {
+      "Id": "BMC",
+      "Version": "2.1"
+    }
+  }
+]
