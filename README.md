@@ -2,6 +2,25 @@
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
+## Research Motivation & Long-Term Vision
+
+InfraVerify originated from practical engineering experience in cloud infrastructure, bare-metal deployments, physical network topology validation, and infrastructure automation.
+
+Beyond its immediate engineering applications, the project is intended to serve as an open-source foundation for prospective master's-level research in Computer Engineering.
+
+The proposed research direction focuses on:
+
+- Deterministic infrastructure verification
+- Automated validation of data center deployment workflows
+- Physical and logical network topology consistency
+- Infrastructure drift detection
+- Reproducible validation methodologies
+- Vendor-neutral infrastructure automation
+
+The long-term vision is to develop a research-driven, community-oriented toolkit that bridges academic research and real-world infrastructure engineering challenges.
+
+The project aims to remain openly accessible, with reproducible experiments, transparent validation methods, comprehensive testing, and opportunities for community contributions.
+
 ## Quick start
 
 Requires Python 3.10+. No runtime dependencies.
