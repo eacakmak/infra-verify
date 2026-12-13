@@ -3,7 +3,7 @@
 ## Next
 - Extend the initial offline lldpcli JSON adapter to additional layouts and switch exports; validate against sanitized lab captures.
 - Extend offline Redfish component comparison with collection normalization and sanitized lab validation.
-- Improve structured report presentation and input schemas.
+- Improve topology layout, browser interaction testing, structured reports and input schemas.
 
 ## Later
 - Optional Kubernetes/OpenShift inventory adapters.
