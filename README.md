@@ -1,6 +1,6 @@
 # InfraVerify
 
-Current development version: **0.3.0**. See [changelog](CHANGELOG.md) for changes.
+Current development version: **0.4.0**. See [changelog](CHANGELOG.md) for changes.
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
@@ -97,3 +97,11 @@ python -m infra_verify cluster examples/cluster-expected.json examples/cluster-o
 ```
 
 Compare exported Kubernetes Node and Metal3 BareMetalHost objects without cluster access. See [cluster adapter scope and examples](docs/cluster.md). This is offline snapshot comparison, not a live integration.
+
+### Cluster dashboard
+
+```sh
+python -m infra_verify dashboard examples/expected.csv examples/observed.json --cluster examples/cluster-expected.json examples/cluster-observed.json --output dashboard.html
+```
+
+See [architecture](docs/architecture.md) and [synthetic datasets](docs/datasets.md). Cluster comparison is offline and does not establish readiness.
