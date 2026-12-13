@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (2026-12-13)
+
+- Add offline SVG topology report with status filters and searchable endpoints.
+
 ## 0.2.0 (2026-12-13)
 
 - Add scoped offline Redfish component comparison and field-level drift reports.
