@@ -16,3 +16,12 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
+      - name: Run synthetic benchmark
+        if: matrix.python-version == '3.12'
+        run: python -m infra_verify.benchmark --sizes 100 1000 10000 100000 --repeats 3 > benchmark.json
+      - name: Upload benchmark results
+        if: matrix.python-version == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-benchmark
+          path: benchmark.json
