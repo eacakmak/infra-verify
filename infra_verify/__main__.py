@@ -30,7 +30,7 @@ def main(argv=None):
     parser.add_argument("kind", choices=["links", "inventory", "components"])
     parser.add_argument("expected")
     parser.add_argument("observed")
-    parser.add_argument("--format", choices=["json", "html"], default="json")
+    parser.add_argument("--format", choices=["json", "html", "topology"], default="json")
     parser.add_argument("--output", help="Write report to a file")
     args = parser.parse_args(argv)
     try:
@@ -45,7 +45,12 @@ def main(argv=None):
             report = compare_inventory(read_redfish(args.expected), read_redfish(args.observed))
             drift = any(report.values())
         result = json.dumps(report, indent=2, sort_keys=True, ensure_ascii=True)
-        if args.format == "html":
+        if args.format == "topology":
+            if args.kind != "links":
+                raise ValueError("Topology format requires links comparison")
+            from .topology import render_topology
+            result = render_topology(report)
+        elif args.format == "html":
             result = '<!doctype html><html lang="en"><meta charset="utf-8"><title>InfraVerify report</title><h1>InfraVerify report</h1><pre>' + escape(result) + '</pre></html>'
         if args.output:
             Path(args.output).write_text(result + "\n", encoding="utf-8")
