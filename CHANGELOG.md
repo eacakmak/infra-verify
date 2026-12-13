@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-13)
+
+- Integrate cluster drift into the offline dashboard.
+- Document architecture and synthetic dataset catalog.
 
 - Add offline Kubernetes Node and BareMetalHost snapshot verification, synthetic fixtures and regression tests.
 
