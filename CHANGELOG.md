@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add self-contained interactive SVG topology report and endpoint table.
+
 - Add scoped offline Redfish component comparison and field-level drift reports.
 
 - Add offline named-interface lldpcli JSON conversion, synthetic fixture and regression tests.
