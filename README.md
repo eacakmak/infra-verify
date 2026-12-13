@@ -1,6 +1,6 @@
 # InfraVerify
 
-Current development version: **0.4.0**. See [changelog](CHANGELOG.md) for changes.
+Current development version: **0.5.0**. See [changelog](CHANGELOG.md) for changes.
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
@@ -116,3 +116,11 @@ python -m infra_verify history --db lab.sqlite compare 1 2
 ```
 
 Use a fresh database for these IDs. Local SQLite history supports all four comparison kinds, canonical payload checksums and scope-aware historical comparisons. See [history documentation](docs/history.md). Real databases may contain sensitive information; keep them private.
+
+## Reproducible benchmarks
+
+```sh
+python -m infra_verify.benchmark --sizes 100 1000 10000 100000 --repeats 3
+```
+
+Reports comparison timing, peak traced Python allocations and labeled fault precision, recall and F1. See [benchmark methodology](docs/benchmarks.md). Synthetic results do not establish real-world accuracy.
