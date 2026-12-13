@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-13)
 
 - Add scoped offline Redfish component comparison and field-level drift reports.
 
 - Add offline named-interface lldpcli JSON conversion, synthetic fixture and regression tests.
 
-## 0.1.0 (initial development)
+## 0.1.0 (2026-12-13)
 
 - Offline CSV/JSON normalized cabling comparison.
 - Exported Redfish ComputerSystem inventory comparison.
