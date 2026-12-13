@@ -6,7 +6,7 @@
 - Improve the combined dashboard layout, add browser interaction tests and explore local dataset import.
 
 ## Later
-- Optional Kubernetes/OpenShift inventory adapters.
+- Extend offline Kubernetes/OpenShift adapters with sanitized lab validation and additional resource types.
 - Real lab validation and community feedback.
 - Packaging and reproducible release automation.
 
