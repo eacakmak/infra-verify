@@ -81,3 +81,11 @@ python -m infra_verify links examples/expected.csv examples/observed.json --form
 ```
 
 Open locally in a browser. Filter status and search endpoints. See [topology documentation](docs/topology.md).
+
+## Combined infrastructure dashboard
+
+```sh
+python -m infra_verify dashboard examples/expected.csv examples/observed.json --inventory examples/inventory-expected.json examples/inventory-observed.json --components examples/redfish-components-expected.json examples/redfish-components-observed.json --output dashboard.html
+```
+
+Open dashboard.html locally. The dashboard combines connection counts, interactive topology and expandable inventory differences. Input files are selected through the CLI; browser-based import and live collection are not supported. The synthetic example intentionally returns exit code 1.
