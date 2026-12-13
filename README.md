@@ -71,3 +71,11 @@ python -m infra_verify components examples/redfish-components-expected.json exam
 ```
 
 Compare scoped BIOS, processor, memory, drive, NIC and firmware fields from exported resource objects. Reports distinguish missing resources, unexpected resources and changed fields. See [input contract and validation](docs/redfish.md). No live BMC access or collection traversal.
+
+## Offline interactive topology report
+
+```sh
+python -m infra_verify links examples/expected.csv examples/observed.json --format topology --output topology.html
+```
+
+Open the generated HTML locally to filter link status and search endpoint records. The device-level diagram is deterministic; parallel connections may overlap. See [topology report](docs/topology.md).
