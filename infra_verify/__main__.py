@@ -9,6 +9,9 @@ from .core import read_links, compare_links, read_redfish, compare_inventory
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
+    if argv and argv[0] == "history":
+        from .history import history_main
+        return history_main(argv[1:])
     if argv and argv[0] == "dashboard":
         from .dashboard import dashboard_main
         return dashboard_main(argv[1:])
