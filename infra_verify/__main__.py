@@ -7,7 +7,26 @@ from pathlib import Path
 from .core import read_links, compare_links, read_redfish, compare_inventory
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description="Compare offline infrastructure snapshots")
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv and argv[0] == "lldp":
+        from .lldp import read_lldp
+        converter = argparse.ArgumentParser(description="Normalize an offline lldpcli JSON export")
+        converter.add_argument("lldp", metavar="input")
+        converter.add_argument("--local-device", required=True)
+        converter.add_argument("--output")
+        args = converter.parse_args(argv[1:])
+        try:
+            result = json.dumps(read_lldp(args.lldp, args.local_device), indent=2, sort_keys=True)
+            if args.output:
+                Path(args.output).write_text(result + "\n", encoding="utf-8")
+            else:
+                print(result)
+            return 0
+        except (OSError, ValueError) as exc:
+            print(f"infra-verify: {exc}", file=sys.stderr)
+            return 2
+    parser = argparse.ArgumentParser(description="Compare offline infrastructure snapshots (use lldp --help for conversion)")
     parser.add_argument("kind", choices=["links", "inventory"])
     parser.add_argument("expected")
     parser.add_argument("observed")
