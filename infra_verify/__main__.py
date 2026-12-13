@@ -27,7 +27,7 @@ def main(argv=None):
             print(f"infra-verify: {exc}", file=sys.stderr)
             return 2
     parser = argparse.ArgumentParser(description="Compare offline infrastructure snapshots (use lldp --help for conversion)")
-    parser.add_argument("kind", choices=["links", "inventory"])
+    parser.add_argument("kind", choices=["links", "inventory", "components"])
     parser.add_argument("expected")
     parser.add_argument("observed")
     parser.add_argument("--format", choices=["json", "html"], default="json")
@@ -37,6 +37,10 @@ def main(argv=None):
         if args.kind == "links":
             report = compare_links(read_links(args.expected), read_links(args.observed))
             drift = bool(report["missing"] or report["unexpected"])
+        elif args.kind == "components":
+            from .redfish import read_components, compare_components
+            report = compare_components(read_components(args.expected), read_components(args.observed))
+            drift = any(report.values())
         else:
             report = compare_inventory(read_redfish(args.expected), read_redfish(args.observed))
             drift = any(report.values())
