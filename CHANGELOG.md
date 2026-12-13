@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add offline Kubernetes Node and BareMetalHost snapshot verification, synthetic fixtures and regression tests.
+
 ## 0.3.0 (2026-12-13)
 
 - Add offline SVG topology report with status filters and searchable endpoints.

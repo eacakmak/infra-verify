@@ -89,3 +89,11 @@ python -m infra_verify dashboard examples/expected.csv examples/observed.json --
 ```
 
 Open dashboard.html locally. The dashboard combines connection counts, interactive topology and expandable inventory differences. Input files are selected through the CLI; browser-based import and live collection are not supported. The synthetic example intentionally returns exit code 1.
+
+## Offline Kubernetes and OpenShift snapshots
+
+```sh
+python -m infra_verify cluster examples/cluster-expected.json examples/cluster-observed.json
+```
+
+Compare exported Kubernetes Node and Metal3 BareMetalHost objects without cluster access. See [cluster adapter scope and examples](docs/cluster.md). This is offline snapshot comparison, not a live integration.

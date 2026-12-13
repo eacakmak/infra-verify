@@ -1,0 +1,45 @@
+{
+  "kind": "List",
+  "items": [
+    {
+      "kind": "Node",
+      "metadata": {
+        "name": "lab-worker-a"
+      },
+      "spec": {
+        "unschedulable": false
+      },
+      "status": {
+        "capacity": {
+          "cpu": "32",
+          "memory": "128Gi"
+        },
+        "nodeInfo": {
+          "architecture": "amd64"
+        }
+      }
+    },
+    {
+      "kind": "BareMetalHost",
+      "metadata": {
+        "name": "lab-host-a",
+        "namespace": "openshift-machine-api"
+      },
+      "spec": {
+        "online": true,
+        "bootMode": "UEFI"
+      },
+      "status": {
+        "provisioning": {
+          "state": "provisioned"
+        }
+      }
+    },
+    {
+      "kind": "Node",
+      "metadata": {
+        "name": "lab-worker-b"
+      }
+    }
+  ]
+}
