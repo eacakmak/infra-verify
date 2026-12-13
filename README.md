@@ -36,7 +36,7 @@ The synthetic examples deliberately contain drift. Exit codes: 0 = no drift, 1 =
 
 ## Inputs and scope
 
-Links accept CSV or a JSON array with `device`, `port`, `peer_device`, `peer_port` fields. Links are undirected; reverse observations deduplicate. Labels are case-sensitive. Conflicting endpoint assignments are rejected. Convert LLDP exports to this normalized schema manually for now; native vendor parsers are planned.
+Links accept CSV or a JSON array with `device`, `port`, `peer_device`, `peer_port` fields. Links are undirected; reverse observations deduplicate. Labels are case-sensitive. Conflicting endpoint assignments are rejected. Convert supported offline lldpcli JSON exports using the LLDP adapter below; other vendor formats are planned.
 
 Inventory accepts an exported Redfish ComputerSystem object or array, keyed by unique `Id`. It compares selected manufacturer, model, serial, processor and memory fields; IDs must be aligned across snapshots. It does not contact BMCs, discover systems or resolve collections. Missing fields are not independently validated.
 
@@ -55,3 +55,11 @@ python -m infra_verify inventory lab-output/inventory-expected.json lab-output/i
 ```
 
 Expected link result: 238 matched, 2 missing, 2 unexpected. Inventory: 1 missing, 1 unexpected, 1 changed. Both commands intentionally exit 1. A reversed observation is included to verify direction-independent matching. This is a fictional test fixture, not a production benchmark.
+
+## Offline LLDP adapter
+
+```sh
+python -m infra_verify lldp examples/lldp-neighbors.json --local-device node-a --output links.json
+```
+
+The adapter supports the named-interface layout of `lldpcli -f json show neighbors`. It uses the supplied local device name, remote chassis name and advertised port ID; align these labels with the expected topology before comparison. It does not execute lldpcli, collect live neighbors or resolve alternate chassis/port IDs. Unsupported layouts fail explicitly. The bundled example is synthetic and not a captured device output. See [adapter validation](docs/lldp.md).
