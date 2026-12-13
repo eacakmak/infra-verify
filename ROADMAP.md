@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Next
-- Add native lldpctl JSON and switch export adapters with fixture tests.
+- Extend the initial offline lldpcli JSON adapter to additional layouts and switch exports; validate against sanitized lab captures.
 - Expand Redfish collection and component normalization.
 - Improve structured report presentation and input schemas.
 

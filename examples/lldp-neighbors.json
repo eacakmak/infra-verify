@@ -1,0 +1,16 @@
+{
+  "lldp": {
+    "interface": {
+      "eth0": {
+        "via": "LLDP",
+        "chassis": {"switch-a": {"id": {"type": "local", "value": "synthetic-switch-a"}}},
+        "port": {"id": {"type": "ifname", "value": "port1"}}
+      },
+      "eth1": {
+        "via": "LLDP",
+        "chassis": {"switch-b": {"id": {"type": "local", "value": "synthetic-switch-b"}}},
+        "port": {"id": {"type": "ifname", "value": "port2"}}
+      }
+    }
+  }
+}
