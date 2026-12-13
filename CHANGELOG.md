@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add local SQLite snapshot history, SHA-256 payload checksums and historical comparisons for all four comparison kinds.
+
 ## 0.4.0 (2026-12-13)
 
 - Integrate cluster drift into the offline dashboard.
