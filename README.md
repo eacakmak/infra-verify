@@ -63,3 +63,11 @@ python -m infra_verify lldp examples/lldp-neighbors.json --local-device node-a -
 ```
 
 The adapter supports the named-interface layout of `lldpcli -f json show neighbors`. It uses the supplied local device name, remote chassis name and advertised port ID; align these labels with the expected topology before comparison. It does not execute lldpcli, collect live neighbors or resolve alternate chassis/port IDs. Unsupported layouts fail explicitly. The bundled example is synthetic and not a captured device output. See [adapter validation](docs/lldp.md).
+
+## Offline Redfish component comparison
+
+```sh
+python -m infra_verify components examples/redfish-components-expected.json examples/redfish-components-observed.json
+```
+
+Compare scoped BIOS, processor, memory, drive, NIC and firmware fields from exported resource objects. Reports distinguish missing resources, unexpected resources and changed fields. See [input contract and validation](docs/redfish.md). No live BMC access or collection traversal.
