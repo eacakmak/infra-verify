@@ -1,5 +1,7 @@
 # InfraVerify
 
+Current development version: **0.2.0**. See [changelog](CHANGELOG.md) for changes.
+
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
 ## Research Motivation & Long-Term Vision
