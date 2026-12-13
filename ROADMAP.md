@@ -3,7 +3,7 @@
 ## Next
 - Extend the initial offline lldpcli JSON adapter to additional layouts and switch exports; validate against sanitized lab captures.
 - Extend offline Redfish component comparison with collection normalization and sanitized lab validation.
-- Expand the offline topology report into a combined inventory and topology dashboard; improve layout and input schemas.
+- Improve the combined dashboard layout, add browser interaction tests and explore local dataset import.
 
 ## Later
 - Optional Kubernetes/OpenShift inventory adapters.
