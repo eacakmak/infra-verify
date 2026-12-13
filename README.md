@@ -1,6 +1,6 @@
 # InfraVerify
 
-Current development version: **0.2.0**. See [changelog](CHANGELOG.md) for changes.
+Current development version: **0.3.0**. See [changelog](CHANGELOG.md) for changes.
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
@@ -73,3 +73,11 @@ python -m infra_verify components examples/redfish-components-expected.json exam
 ```
 
 Compare scoped BIOS, processor, memory, drive, NIC and firmware fields from exported resource objects. Reports distinguish missing resources, unexpected resources and changed fields. See [input contract and validation](docs/redfish.md). No live BMC access or collection traversal.
+
+## Offline interactive topology report
+
+```sh
+python -m infra_verify links examples/expected.csv examples/observed.json --format topology --output topology.html
+```
+
+Open locally in a browser. Filter status and search endpoints. See [topology documentation](docs/topology.md).
