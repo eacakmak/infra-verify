@@ -105,3 +105,14 @@ python -m infra_verify dashboard examples/expected.csv examples/observed.json --
 ```
 
 See [architecture](docs/architecture.md) and [synthetic datasets](docs/datasets.md). Cluster comparison is offline and does not establish readiness.
+
+## Local snapshot history
+
+```sh
+python -m infra_verify history --db lab.sqlite save links examples/expected.csv --scope lab --label baseline
+python -m infra_verify history --db lab.sqlite save links examples/observed.json --scope lab --label observed
+python -m infra_verify history --db lab.sqlite list
+python -m infra_verify history --db lab.sqlite compare 1 2
+```
+
+Use a fresh database for these IDs. Local SQLite history supports all four comparison kinds, canonical payload checksums and scope-aware historical comparisons. See [history documentation](docs/history.md). Real databases may contain sensitive information; keep them private.
