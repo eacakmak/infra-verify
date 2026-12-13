@@ -24,3 +24,15 @@ Inventory accepts an exported Redfish ComputerSystem object or array, keyed by u
 Reports may contain sensitive data: keep real exports and reports local. Examples are synthetic. No proprietary source or customer data was used in this implementation. Code was AI-assisted and is subject to maintainer review. No production validation or adoption is claimed.
 
 See [roadmap](ROADMAP.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Apache-2.0 licensed.
+
+## Reproducible synthetic lab
+
+Generate a fictional two-site topology with 8 racks, 48 servers, 16 ToR switches, 4 spine switches and 240 expected links. No real infrastructure identifiers are used.
+
+```sh
+python examples/generate_lab.py lab-output
+python -m infra_verify links lab-output/expected.csv lab-output/observed.json
+python -m infra_verify inventory lab-output/inventory-expected.json lab-output/inventory-observed.json
+```
+
+Expected link result: 238 matched, 2 missing, 2 unexpected. Inventory: 1 missing, 1 unexpected, 1 changed. Both commands intentionally exit 1. A reversed observation is included to verify direction-independent matching. This is a fictional test fixture, not a production benchmark.
