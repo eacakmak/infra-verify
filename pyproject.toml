@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "infra-verify"
+version = "0.1.0"
+description = "Offline deterministic infrastructure verification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = []
+
+[project.scripts]
+infra-verify = "infra_verify.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["infra_verify*"]
