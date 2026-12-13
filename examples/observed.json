@@ -1,0 +1,4 @@
+[
+  {"device":"switch-a","port":"port1","peer_device":"node-a","peer_port":"eth0"},
+  {"device":"node-b","port":"eth0","peer_device":"switch-a","peer_port":"port3"}
+]

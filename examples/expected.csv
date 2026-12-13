@@ -1,0 +1,3 @@
+device,port,peer_device,peer_port
+node-a,eth0,switch-a,port1
+node-b,eth0,switch-a,port2

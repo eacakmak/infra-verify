@@ -1,2 +1,26 @@
-# infra-verify
-Open-source, vendor-neutral toolkit for deterministic infrastructure validation, network topology verification, and bare-metal inventory auditing.
+# InfraVerify
+
+Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
+
+## Quick start
+
+Requires Python 3.10+. No runtime dependencies.
+
+```sh
+python -m infra_verify links examples/expected.csv examples/observed.json
+python -m infra_verify inventory examples/inventory-expected.json examples/inventory-observed.json
+python -m infra_verify links examples/expected.csv examples/observed.json --format html --output report.html
+python -m unittest discover -s tests -v
+```
+
+The synthetic examples deliberately contain drift. Exit codes: 0 = no drift, 1 = drift, 2 = invalid input or I/O error.
+
+## Inputs and scope
+
+Links accept CSV or a JSON array with `device`, `port`, `peer_device`, `peer_port` fields. Links are undirected; reverse observations deduplicate. Labels are case-sensitive. Conflicting endpoint assignments are rejected. Convert LLDP exports to this normalized schema manually for now; native vendor parsers are planned.
+
+Inventory accepts an exported Redfish ComputerSystem object or array, keyed by unique `Id`. It compares selected manufacturer, model, serial, processor and memory fields; IDs must be aligned across snapshots. It does not contact BMCs, discover systems or resolve collections. Missing fields are not independently validated.
+
+Reports may contain sensitive data: keep real exports and reports local. Examples are synthetic. No proprietary source or customer data was used in this implementation. Code was AI-assisted and is subject to maintainer review. No production validation or adoption is claimed.
+
+See [roadmap](ROADMAP.md), [contributing](CONTRIBUTING.md) and [security](SECURITY.md). Apache-2.0 licensed.
