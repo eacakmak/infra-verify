@@ -1,7 +1,7 @@
 # Roadmap
 
-## Next (v0.7.0)
-- Improve local dashboard and browser-based dataset import.
+## Next (v0.8.0)
+- Add cross-layer infrastructure consistency checks and expand browser validation.
 - Expand policy coverage, aggregation, quantity normalization and controlled experiments.
 - Extend the initial offline lldpcli JSON adapter to additional layouts and switch exports; validate against sanitized lab captures.
 - Extend offline Redfish component comparison with collection normalization and sanitized lab validation.
