@@ -1,7 +1,7 @@
 """Local browser workbench; no external services or arbitrary path access."""
 import argparse
-import io
 import json
+import csv
 import secrets
 import tempfile
 import webbrowser
@@ -82,6 +82,9 @@ save.addEventListener('click',()=>{if(!report)return;const url=URL.createObjectU
 
 def handler_factory(token):
     class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            self.request.settimeout(15)
+            super().setup()
         def log_message(self, *args):
             pass
         def reply(self, status, body, content_type="text/plain; charset=utf-8"):
@@ -103,7 +106,7 @@ def handler_factory(token):
                 return self.reply(404,"Not found")
             self.reply(200,page(token),"text/html; charset=utf-8")
         def do_POST(self):
-            if not self.trusted_host() or not secrets.compare_digest(self.headers.get("X-InfraVerify-Token",""),token):
+            if not self.trusted_host() or not secrets.compare_digest(self.headers.get("X-InfraVerify-Token","").encode("utf-8"),token.encode("utf-8")):
                 return self.reply(403,"Forbidden")
             if self.path != "/report":
                 return self.reply(404,"Not found")
@@ -116,7 +119,7 @@ def handler_factory(token):
                 payload=json.loads(self.rfile.read(size))
                 report=build_report(payload)
                 self.reply(200,report,"text/html; charset=utf-8")
-            except (ValueError,OSError,UnicodeError) as exc:
+            except (ValueError,OSError,csv.Error) as exc:
                 self.reply(400,str(exc))
     return Handler
 
