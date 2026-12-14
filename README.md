@@ -1,6 +1,6 @@
 # InfraVerify
 
-Current development version: **0.6.0**. See [changelog](CHANGELOG.md) for changes.
+Current development version: **0.6.1**. The prematurely published v0.6.0 tag contains v0.5.0 code; use v0.6.1 for the policy engine. See [changelog](CHANGELOG.md) for changes.
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
