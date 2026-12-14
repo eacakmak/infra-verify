@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-14)
+
+- Add local browser workbench for CSV/JSON snapshot pairs, optional policy evaluation and downloadable HTML reports.
+- Integrate policy findings into combined dashboard and CLI exit status.
+- Add local HTTP request validation, loopback-only binding, request size limit and five regression tests.
+
 ## 0.6.1 (2026-12-14)
 
 - Correct the premature v0.6.0 release tag by publishing the validated policy engine and matching package metadata under a new version.

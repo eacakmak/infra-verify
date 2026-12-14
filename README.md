@@ -1,6 +1,6 @@
 # InfraVerify
 
-Current development version: **0.6.1**. The prematurely published v0.6.0 tag contains v0.5.0 code; use v0.6.1 for the policy engine. See [changelog](CHANGELOG.md) for changes.
+Current development version: **0.7.0**. The prematurely published v0.6.0 tag contains v0.5.0 code; use v0.6.1 for the policy engine. See [changelog](CHANGELOG.md) for changes.
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
@@ -132,3 +132,11 @@ python -m infra_verify policy examples/compliance-policy.json --components examp
 ```
 
 The synthetic example produces 3 pass, 5 fail and 1 unknown findings. Missing evidence never silently passes. See [policy schema](docs/policy.md), [testing strategy](docs/testing.md) and [proposed research methodology](docs/research.md).
+
+## Local browser workbench
+
+```sh
+python -m infra_verify workbench
+```
+
+Open http://127.0.0.1:8765/ to select local snapshot pairs and an optional policy, generate an integrated report, preview it and download standalone HTML. No external services are used. See [workbench usage and security boundaries](docs/workbench.md).
