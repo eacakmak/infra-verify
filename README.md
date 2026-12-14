@@ -1,6 +1,6 @@
 # InfraVerify
 
-Current development version: **0.5.0**. See [changelog](CHANGELOG.md) for changes.
+Current development version: **0.6.0**. See [changelog](CHANGELOG.md) for changes.
 
 Offline, vendor-neutral infrastructure verification toolkit. Early-stage independent open-source project inspired by practical infrastructure validation and automation experience. This is a new public implementation, not an established production product.
 
@@ -124,3 +124,11 @@ python -m infra_verify.benchmark --sizes 100 1000 10000 100000 --repeats 3
 ```
 
 Reports comparison timing, peak traced Python allocations and labeled fault precision, recall and F1. See [benchmark methodology](docs/benchmarks.md). Synthetic results do not establish real-world accuracy.
+
+## Declarative compliance policies
+
+```sh
+python -m infra_verify policy examples/compliance-policy.json --components examples/redfish-components-observed.json --cluster examples/cluster-observed.json --format html --output policy.html
+```
+
+The synthetic example produces 3 pass, 5 fail and 1 unknown findings. Missing evidence never silently passes. See [policy schema](docs/policy.md), [testing strategy](docs/testing.md) and [proposed research methodology](docs/research.md).

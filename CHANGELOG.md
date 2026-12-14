@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0 (2026-12-14)
+
+- Add declarative JSON policy evaluation for normalized hardware and cluster snapshots.
+- Add severity classifications, pass/fail/unknown evidence reporting and standalone HTML reports.
+- Add synthetic policy fixture, ten regression tests and research/testing documentation.
+
 ## 0.5.0 (2026-12-13)
 
 - Add reproducible synthetic link benchmarks and labeled fault metrics.

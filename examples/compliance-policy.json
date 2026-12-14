@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "minimum-memory",
+      "source": "components",
+      "kind": "Memory",
+      "field": "CapacityMiB",
+      "operator": "gte",
+      "value": 32768,
+      "severity": "critical"
+    },
+    {
+      "id": "minimum-nic-speed",
+      "source": "components",
+      "kind": "EthernetInterface",
+      "field": "SpeedMbps",
+      "operator": "gte",
+      "value": 25000,
+      "severity": "warning"
+    },
+    {
+      "id": "firmware-version",
+      "source": "components",
+      "kind": "SoftwareInventory",
+      "field": "Version",
+      "operator": "eq",
+      "value": "2.0",
+      "severity": "warning"
+    },
+    {
+      "id": "cpu-cores",
+      "source": "components",
+      "kind": "Processor",
+      "field": "TotalCores",
+      "operator": "gte",
+      "value": 16,
+      "severity": "critical"
+    },
+    {
+      "id": "host-online",
+      "source": "cluster",
+      "kind": "BareMetalHost",
+      "field": "online",
+      "operator": "eq",
+      "value": true,
+      "severity": "critical"
+    },
+    {
+      "id": "host-provisioned",
+      "source": "cluster",
+      "kind": "BareMetalHost",
+      "field": "provisioningState",
+      "operator": "eq",
+      "value": "provisioned",
+      "severity": "warning"
+    },
+    {
+      "id": "host-boot-mode",
+      "source": "cluster",
+      "kind": "BareMetalHost",
+      "field": "bootMode",
+      "operator": "in",
+      "value": [
+        "UEFI",
+        "UEFISecureBoot"
+      ],
+      "severity": "warning"
+    },
+    {
+      "id": "worker-schedulable",
+      "source": "cluster",
+      "kind": "Node",
+      "field": "unschedulable",
+      "operator": "eq",
+      "value": false,
+      "severity": "info",
+      "resource_id": "lab-worker-a"
+    },
+    {
+      "id": "missing-resource-example",
+      "source": "cluster",
+      "kind": "Node",
+      "field": "architecture",
+      "operator": "exists",
+      "severity": "info",
+      "resource_id": "lab-nonexistent"
+    }
+  ]
+}
