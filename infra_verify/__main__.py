@@ -9,6 +9,9 @@ from .core import read_links, compare_links, read_redfish, compare_inventory
 def main(argv=None):
     if argv is None:
         argv = sys.argv[1:]
+    if argv and argv[0] == "workbench":
+        from .workbench import workbench_main
+        return workbench_main(argv[1:])
     if argv and argv[0] == "policy":
         from .policy import policy_main
         return policy_main(argv[1:])
