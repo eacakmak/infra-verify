@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.6.0 (2026-12-14)
+## 0.6.1 (2026-12-14)
+
+- Correct the premature v0.6.0 release tag by publishing the validated policy engine and matching package metadata under a new version.
+- The original v0.6.0 tag points to the v0.5.0 code and is superseded by v0.6.1.
+
+## 0.6.0 development changes (included in v0.6.1)
 
 - Add declarative JSON policy evaluation for normalized hardware and cluster snapshots.
 - Add severity classifications, pass/fail/unknown evidence reporting and standalone HTML reports.
